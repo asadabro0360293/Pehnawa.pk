@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pehnawa | Modern Luxury Retail</title>
+    <!-- Outfitters & High-Street Fashion Editorial Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-black: #0b0b0b;
+            --pure-white: #ffffff;
+            --classic-gray: #f7f7f7;
+            --dark-muted: #2d2d2d;
+            --text-silver: #8a8a8a;
+            --border-light: #e8e8e8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--pure-white); color: var(--primary-black); -webkit-font-smoothing: antialiased; }
+        
+        /* High-Street Editorial Announcement */
+        .premium-ticker {
+            background-color: var(--primary-black);
+            color: var(--pure-white);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-align: center;
+            padding: 10px 20px;
+            font-weight: 400;
+        }
+
+        /* Clean Classic Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 6%;
+            background: rgba(255, 255, 255, 0.98);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Brand Luxury Logo Layout */
+        .brand-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 7px;
+            color: var(--primary-black);
+            text-decoration: none;
+            display: inline-block;
+            border-bottom: 2px solid var(--primary-black);
+            padding-bottom: 2px;
+            line-height: 1;
+        }
+        
+        nav { display: flex; align-items: center; }
+        nav a, .auth-btn {
+            text-decoration: none; color: var(--primary-black); margin-left: 35px;
+            font-weight: 500; font-size: 12px; text-transform: uppercase;
+            letter-spacing: 2px; transition: opacity 0.3s; background: none; border: none; cursor: pointer;
+        }
+        nav a:hover, .auth-btn:hover { opacity: 0.5; }
+
+        /* Modern Outfitters Style Hero Banner */
+        .hero {
+            height: 75vh;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 8%;
+            color: var(--pure-white);
+        }
+        
+        .hero-tag { font-size: 12px; text-transform: uppercase; letter-spacing: 5px; margin-bottom: 12px; font-weight: 600; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 400; font-style: italic; text-transform: uppercase; line-height: 1.1; margin-bottom: 25px; }
+        .hero .btn-shop-now {
+            padding: 14px 45px; background: var(--pure-white); color: var(--primary-black);
+            text-decoration: none; text-transform: uppercase; font-size: 11px; letter-spacing: 3px; font-weight: 600; transition: all 0.3s;
+        }
+        .hero .btn-shop-now:hover { background: var(--primary-black); color: var(--pure-white); }
+
+        /* Admin Dashboard UI (Upgraded with Direct File Upload Input) */
+        .admin-panel-section {
+            display: none; background: var(--classic-gray); padding: 40px 6%; border-bottom: 1px solid var(--primary-black);
+        }
+        .admin-panel-section h3 { font-family: 'Playfair Display', serif; margin-bottom: 15px; font-size: 20px; }
+        
+        .admin-form { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+            gap: 15px; 
+            align-items: center;
+        }
+        .admin-form input, .admin-form button {
+            padding: 14px; font-family: 'Montserrat', sans-serif; border: 1px solid #ccc; font-size: 13px; outline: none; background: white;
+        }
+        /* Custom Styling for Image Upload Picker */
+        .admin-form input[type="file"] {
+            padding: 10px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .admin-form button { background: var(--primary-black); color: white; text-transform: uppercase; font-weight: 600; cursor: pointer; letter-spacing: 2px; border: none; }
+
+        /* Decent Product Catalog */
+        .collection-section { padding: 80px 6%; }
+        .section-header { text-align: left; margin-bottom: 50px; border-left: 3px solid var(--primary-black); padding-left: 15px; }
+        .section-header h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; text-transform: uppercase; font-weight: 600; letter-spacing: 2px; }
+        .section-header p { font-size: 13px; color: var(--text-silver); margin-top: 5px; text-transform: uppercase; letter-spacing: 1px; }
+
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px 25px; }
+        .product-card { position: relative; background: var(--pure-white); transition: transform 0.3s ease; }
+        
+        /* Image Hover Zoom Container */
+        .img-container {
+            width: 100%; height: 420px; background-color: var(--classic-gray); background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;
+        }
+        .img-container::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.02); transition: background 0.3s;
+        }
+        .product-card:hover .img-container::after { background: rgba(0,0,0,0.05); }
+        .img-placeholder-text { font-family: 'Playfair Display', serif; font-style: italic; color: var(--text-silver); font-size: 18px; font-weight: 400; opacity: 0.4; }
+
+        .product-info { padding: 20px 5px; text-align: left; }
+        .product-meta { font-size: 11px; color: var(--text-silver); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 500; }
+        .product-title { font-size: 14px; font-weight: 600; color: var(--dark-muted); text-transform: uppercase; margin: 6px 0; letter-spacing: 0.5px; }
+        .product-price { font-size: 15px; color: var(--primary-black); font-weight: 700; margin-bottom: 15px; font-family: 'Montserrat', sans-serif; }
+
+        /* Size Grid */
+        .size-selector { display: flex; gap: 6px; margin-bottom: 18px; }
+        .size-btn { width: 38px; height: 38px; border: 1px solid #d1d1d1; background: var(--pure-white); font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+        .size-btn:hover, .size-btn.active { border-color: var(--primary-black); background: var(--primary-black); color: var(--pure-white); }
+
+        .btn-order {
+            display: block; width: 100%; padding: 14px 0; background: var(--primary-black); color: var(--pure-white);
+            text-decoration: none; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; text-align: center; border: 1px solid var(--primary-black); transition: all 0.3s;
+        }
+        .btn-order:hover { background: transparent; color: var(--primary-black); }
+
+        .delete-btn {
+            display: none; position: absolute; top: 15px; right: 15px; background: rgba(255,0,0,0.85); color: white;
+            border: none; padding: 8px 14px; cursor: pointer; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; z-index: 10;
+        }
+
+        /* Modern Centered Modals */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4); justify-content: center; align-items: center; z-index: 2000; backdrop-filter: blur(4px);
+        }
+        .modal-content { background: var(--pure-white); padding: 45px; width: 100%; max-width: 420px; position: relative; text-align: left; border: 1px solid var(--border-light); }
+        .modal-content h3 { font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; }
+        .modal-content input { width: 100%; padding: 14px; margin-bottom: 18px; border: 1px solid #ddd; outline: none; font-family: 'Montserrat', sans-serif; }
+        .modal-content button { width: 100%; padding: 14px; background: var(--primary-black); color: white; border: none; cursor: pointer; text-transform: uppercase; font-weight: 600; letter-spacing: 2px; }
+        .close-modal { position: absolute; top: 20px; right: 25px; font-size: 24px; cursor: pointer; color: var(--text-silver); }
+
+        /* Minimal Decent Footer */
+        footer { background: var(--classic-gray); color: var(--primary-black); text-align: center; padding: 60px 20px; border-top: 1px solid var(--border-light); font-size: 12px; }
+        footer .footer-logo { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; letter-spacing: 4px; margin-bottom: 15px; }
+        footer p { color: var(--text-silver); letter-spacing: 1px; text-transform: uppercase; font-size: 11px; }
+        .footer-contact { margin-top: 20px; font-size: 13px; font-weight: 500; }
+        .footer-contact a { color: var(--primary-black); text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            header { padding: 15px 4%; }
+            .collection-section { padding: 50px 4%; }
+            .img-container { height: 360px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Classic Decent Ticker -->
+    <div class="premium-ticker">Pehnawa Ready-To-Wear & Bespoke Atelier</div>
+
+    <header>
+        <!-- Luxury Typography Logo Block -->
+        <a href="#" class="brand-logo">Pehnawa</a>
+        <nav>
+            <a href="#luxe-collection">Shop</a>
+            <button class="auth-btn" id="loginNavBtn" onclick="openModal('authModal')">Account</button>
+            <button class="auth-btn" id="adminNavBtn" style="display:none;" onclick="toggleAdminPanel()">Dashboard</button>
+            <button class="auth-btn" id="logoutBtn" style="display:none;" onclick="logout()">Sign Out</button>
+        </nav>
+    </header>
+
+    <!-- Admin Panel Control Area -->
+    <section class="admin-panel-section" id="adminPanel">
+        <h3>Store Catalog Engine</h3>
+        <div class="admin-form">
+            <input type="text" id="pTitle" placeholder="Product Title">
+            <input type="text" id="pCategory" placeholder="Category (e.g. Shirts)">
+            <input type="text" id="pPrice" placeholder="Price (e.g. Rs. 4,990)">
+            <!-- Replaced URL input with a local File Picker -->
+            <input type="file" id="pImgFile" accept="image/*">
+            <button onclick="addNewProduct()">Update Catalog</button>
+        </div>
+    </section>
+
+    <!-- Outfitters Style Editorial Banner Layout -->
+    <section class="hero">
+        <p class="hero-tag">New Season Arrivals</p>
+        <h1>Simplicity is the<br>ultimate sophistication.</h1>
+        <a href="#luxe-collection" class="btn-shop-now">Explore Articles</a>
+    </section>
+
+    <!-- Products Collection -->
+    <section class="collection-section" id="luxe-collection">
+        <div class="section-header">
+            <h2>Current Lookbook</h2>
+            <p id="userWelcomeText">Select your fit and order via our direct concierge desk.</p>
+        </div>
+        <div class="product-grid" id="productGridContainer">
+            <!-- Dynamic products display here -->
+        </div>
+    </section>
+
+    <!-- Authentication Modal Overlay -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('authModal')">&times;</span>
+            <h3>Sign In</h3>
+            <input type="text" id="username" placeholder="Username / Email">
+            <input type="password" id="password" placeholder="Password">
+            <button onclick="handleLogin()">Continue</button>
+        </div>
+    </div>
+
+    <!-- Decent Minimal Footer -->
+    <footer>
+        <div class="footer-logo">PEHNAWA</div>
+        <p>&copy; 2026 Pehnawa Retail. Designed for the Contemporary Individual.</p>
+        <div class="footer-contact">
+            Support Line: <a href="https://wa.me/923141075320" target="_blank">+92 314 1075320</a> | <a href="mailto:asad91719171@gmail.com">Contact Atelier</a>
+        </div>
+    </footer>
+
+    <script>
+        const WHATSAPP_NUMBER = "923141075320"; 
+        
+        const defaultProducts = [
+            { id: 1, title: "Signature Ivory Dress Shirt", category: "Apparel / Shirts", price: "Rs. 4,500", img: "" },
+            { id: 2, title: "Luxury Pima Cotton Tee", category: "Apparel / T-Shirts", price: "Rs. 2,800", img: "" },
+            { id: 3, title: "The Charcoal Executive Suit", category: "Bespoke / Suits", price: "Rs. 24,500", img: "" }
+        ];
+
+        let catalog = JSON.parse(localStorage.getItem('pehnawa_catalog')) || defaultProducts;
+        let currentUser = JSON.parse(sessionStorage.getItem('pehnawa_user')) || null;
+        let selectedSizes = {};
+
+        updateAuthUI();
+        renderCatalog();
+
+        function renderCatalog() {
+            const container = document.getElementById('productGridContainer');
+            container.innerHTML = '';
+
+            catalog.forEach(product => {
+                const isAdmin = currentUser && currentUser.role === 'admin';
+                const imgStyle = product.img ? `style="background-image: url('${product.img}')"` : '';
+                
+                const cardHtml = `
+                    <div class="product-card">
+                        <button class="delete-btn" style="display: ${isAdmin ? 'block' : 'none'}" onclick="deleteProduct(${product.id})">Delete Item</button>
+                        <div class="img-container" ${imgStyle}>
+                            ${product.img ? '' : `<div class="img-placeholder-text">PEHNAWA</div>`}
+                        </div>
+                        <div class="product-info">
+                            <div class="product-meta">${product.category}</div>
+                            <div class="product-title">${product.title}</div>
+                            <div class="product-price">${product.price}</div>
+                            
+                            <div class="size-selector" data-id="${product.id}">
+                                <button class="size-btn" onclick="selectSize(this, ${product.id}, 'S')">S</button>
+                                <button class="size-btn active" onclick="selectSize(this, ${product.id}, 'M')">M</button>
+                                <button class="size-btn" onclick="selectSize(this, ${product.id}, 'L')">L</button>
+                                <button class="size-btn" onclick="selectSize(this, ${product.id}, 'XL')">XL</button>
+                            </div>
+
+                            <button class="btn-order" onclick="triggerOrder('${product.title}', ${product.id})">Order Via WhatsApp</button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHtml;
+            });
+            localStorage.setItem('pehnawa_catalog', JSON.stringify(catalog));
+        }
+
+        function selectSize(btn, productId, size) {
+            const row = btn.parentElement;
+            row.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedSizes[productId] = size;
+        }
+
+        function triggerOrder(title, productId) {
+            const currentSize = selectedSizes[productId] || 'M';
+            const msg = `Hello Pehnawa Team, I would like to purchase the "${title}" in Size: ${currentSize}. Kindly process my booking request.`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function toggleAdminPanel() {
+            const panel = document.getElementById('adminPanel');
+            panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Processing Local Image File Upload directly to Base64
+        function addNewProduct() {
+            const title = document.getElementById('pTitle').value;
+            const category = document.getElementById('pCategory').value;
+            const price = document.getElementById('pPrice').value;
+            const fileInput = document.getElementById('pImgFile');
+
+            if(!title || !price) return alert("Product name and price fields are required.");
+
+            const file = fileInput.files[0];
+            
+            if(file) {
+                const reader = new FileReader();
+                reader.onloadend = function() {
+                    saveProductToList(title, category, price, reader.result);
+                }
+                reader.readAsDataURL(file);
+            } else {
+                // If no file uploaded, keep fallback placeholder
+                saveProductToList(title, category, price, "");
+            }
+        }
+
+        function saveProductToList(title, category, price, imgData) {
+            const newProd = {
+                id: Date.now(),
+                title: title,
+                category: category || "Apparel / Clothing",
+                price: price,
+                img: imgData
+            };
+
+            catalog.push(newProd);
+            renderCatalog();
+            
+            // Form Reset
+            document.getElementById('pTitle').value = '';
+            document.getElementById('pCategory').value = '';
+            document.getElementById('pPrice').value = '';
+            document.getElementById('pImgFile').value = '';
+        }
+
+        function deleteProduct(id) {
+            catalog = catalog.filter(item => item.id !== id);
+            renderCatalog();
+        }
+
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        function handleLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            if(user === 'admin' && pass === 'luxe2026') {
+                currentUser = { name: 'Admin Host', role: 'admin' };
+            } else if (user && pass) {
+                currentUser = { name: user, role: 'customer' };
+            } else {
+                return alert("Please fill all configuration credentials.");
+            }
+
+            sessionStorage.setItem('pehnawa_user', JSON.stringify(currentUser));
+            closeModal('authModal');
+            updateAuthUI();
+            renderCatalog();
+        }
+
+        function logout() {
+            currentUser = null;
+            sessionStorage.removeItem('pehnawa_user');
+            document.getElementById('adminPanel').style.display = 'none';
+            updateAuthUI();
+            renderCatalog();
+        }
+
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('loginNavBtn');
+            const adminBtn = document.getElementById('adminNavBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const welcomeText = document.getElementById('userWelcomeText');
+
+            if(currentUser) {
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'block';
+                welcomeText.innerText = `Logged in as: ${currentUser.name}. Experience curated luxury.`;
+                if(currentUser.role === 'admin') {
+                    adminBtn.style.display = 'block';
+                }
+            } else {
+                loginBtn.style.display = 'block';
+                adminBtn.style.display = 'none';
+                logoutBtn.style.display = 'none';
+                welcomeText.innerText = "Select your fit and order via our direct concierge desk.";
+            }
+        }
+    </script>
+</body>
+</html>
